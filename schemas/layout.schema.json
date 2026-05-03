@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DesignPrompt Layout v1",
+  "description": "Print-ready layout produced by an LLM and consumed by the CorelDRAW renderer. Coordinate origin: top-left of page; X right, Y down. Units: millimeters unless suffixed _pt. Colors: CMYK arrays [c, m, y, k] each 0-100.",
+  "type": "object",
+  "required": ["version", "page", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "page": {
+      "type": "object",
+      "required": ["width_mm", "height_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "width_mm":  { "type": "number", "exclusiveMinimum": 0 },
+        "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "bleed_mm":  { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "description": "Logical palette. Optional. Used by the recolor panel for theme swaps.",
+      "additionalProperties": { "$ref": "#/definitions/cmyk" }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/rectangle" },
+          { "$ref": "#/definitions/text" }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "cmyk": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number", "minimum": 0, "maximum": 100 }
+    },
+    "rectangle": {
+      "type": "object",
+      "required": ["type", "x_mm", "y_mm", "width_mm", "height_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "type":             { "const": "rectangle" },
+        "x_mm":             { "type": "number" },
+        "y_mm":             { "type": "number" },
+        "width_mm":         { "type": "number", "exclusiveMinimum": 0 },
+        "height_mm":        { "type": "number", "exclusiveMinimum": 0 },
+        "fill_cmyk":        { "$ref": "#/definitions/cmyk" },
+        "outline_cmyk":     { "$ref": "#/definitions/cmyk" },
+        "outline_width_mm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": ["type", "x_mm", "y_mm", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "type":      { "const": "text" },
+        "x_mm":      { "type": "number" },
+        "y_mm":      { "type": "number", "description": "Baseline position from top of page." },
+        "content":   { "type": "string" },
+        "font":      { "type": "string", "default": "Arial" },
+        "size_pt":   { "type": "number", "exclusiveMinimum": 0, "default": 12 },
+        "fill_cmyk": { "$ref": "#/definitions/cmyk" }
+      }
+    }
+  }
+}

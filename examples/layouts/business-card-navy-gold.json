@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "page": { "width_mm": 88.9, "height_mm": 50.8, "bleed_mm": 3 },
+  "palette": {
+    "background": [90, 70, 0, 60],
+    "accent":     [0, 35, 90, 0],
+    "text":       [0, 0, 0, 0]
+  },
+  "elements": [
+    { "type": "rectangle", "x_mm": 0,  "y_mm": 0,  "width_mm": 88.9, "height_mm": 50.8, "fill_cmyk": [90, 70, 0, 60] },
+    { "type": "rectangle", "x_mm": 0,  "y_mm": 0,  "width_mm": 6,    "height_mm": 50.8, "fill_cmyk": [0, 35, 90, 0] },
+    { "type": "text",      "x_mm": 12, "y_mm": 19, "content": "Arjun Sharma",                "font": "Arial", "size_pt": 18, "fill_cmyk": [0, 0, 0, 0] },
+    { "type": "text",      "x_mm": 12, "y_mm": 25, "content": "Founder & Creative Director", "font": "Arial", "size_pt": 9,  "fill_cmyk": [0, 35, 90, 0] },
+    { "type": "text",      "x_mm": 12, "y_mm": 37, "content": "+91 98765 43210",             "font": "Arial", "size_pt": 8,  "fill_cmyk": [0, 0, 0, 0] },
+    { "type": "text",      "x_mm": 12, "y_mm": 42, "content": "hello@printigly.com",         "font": "Arial", "size_pt": 8,  "fill_cmyk": [0, 0, 0, 0] },
+    { "type": "text",      "x_mm": 12, "y_mm": 47, "content": "www.printigly.com",           "font": "Arial", "size_pt": 8,  "fill_cmyk": [0, 0, 0, 0] }
+  ]
+}

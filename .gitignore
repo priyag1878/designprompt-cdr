@@ -1,0 +1,37 @@
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor / IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+
+# CorelDRAW backups
+*.bak
+*.cdr.bak
+~*.cdr
+~*.tmp
+
+# CorelDRAW user-data dirs that the app drops next to the working folder
+Corel/
+My Palettes/
+*.cdt
+*.cdr
+
+# Local config / secrets
+config.local.json
+*.env
+*.env.*
+
+# VBA-JSON drop-in (third-party, fetched separately)
+plugin-vba/third_party/JsonConverter.bas
+
+# Build / packaging
+dist/
+build/
+*.zip
